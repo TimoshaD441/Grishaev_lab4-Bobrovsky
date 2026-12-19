@@ -1,8 +1,7 @@
 import telebot
 from telebot import apihelper
 from environment import TOKEN,PROXY_URL
-from question_samples import questions
-import random
+from question_samples import get_question
 
 if PROXY_URL:
     apihelper.proxy = {
@@ -21,8 +20,7 @@ def start(message):
 
 @bot.message_handler(commands=["random_question"])
 def random_question(message):
-    random.shuffle(questions)
-    question_active[message.chat.id] = questions[0]
+    question_active[message.chat.id] = get_question()
     bot.send_message(message.chat.id, question_active[message.chat.id].form_question())
 
 @bot.message_handler(func=lambda message: True)
