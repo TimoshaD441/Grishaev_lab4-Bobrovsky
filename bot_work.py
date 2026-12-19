@@ -15,8 +15,8 @@ question_active = {}
 @bot.message_handler(commands=["start"])
 def start(message):
     question_active[message.chat.id] = None
-    bot.send_message(message.chat.id, "Бот запустился")
-    bot.send_message(message.chat.id, "Для случайного вопроса /random_question")
+    bot.send_message(message.chat.id, "Bot start")
+    bot.send_message(message.chat.id, "Random question /random_question")
 
 @bot.message_handler(commands=["random_question"])
 def random_question(message):
@@ -27,10 +27,10 @@ def random_question(message):
 def message_handler(message):
     if question_active[message.chat.id]:
         if question_active[message.chat.id].is_answer_true(message.text):
-            bot.send_message(message.chat.id, "Ответ верный!")
+            bot.send_message(message.chat.id, "Correct answer")
             question_active[message.chat.id] = None
         else:
-            bot.send_message(message.chat.id, "Ответ не верный")
+            bot.send_message(message.chat.id, "Incorrect answer")
 
 # @bot.message_handler(func=lambda message: True )
 # def echo(message):

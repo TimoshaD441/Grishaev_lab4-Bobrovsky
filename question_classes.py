@@ -18,7 +18,7 @@ class ListQuestion(Question):
         self.answers = input_wrong_answers.copy() + [self.true_answer]
     def form_question(self):
         formed_question = self.question_text + "\n"
-        formed_question += "Варианты ответа:\n"
+        formed_question += "Answers:\n"
         for index_answer in range(len(self.answers)):
             formed_question += str(index_answer+1) + ". " + self.answers[index_answer] + "\n"
         return formed_question
