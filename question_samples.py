@@ -1,7 +1,6 @@
 import requests
-
-from question_classes import ListQuestion
 import html
+from question_classes import ListQuestion
 
 def get_question():
     request = requests.get("https://opentdb.com/api.php?amount=1")
