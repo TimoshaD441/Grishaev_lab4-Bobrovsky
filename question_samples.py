@@ -1,5 +1,4 @@
 import requests
-import requests.api
 
 from question_classes import ListQuestion
 import html
@@ -9,7 +8,7 @@ def get_question():
     data = request.json()["results"][0]
     question_text = html.unescape(data["question"])
     true_answer = html.unescape(data["correct_answer"])
-    wrong_answers = html.unescape(data["incorrect_answers"])
+    wrong_answers = [html.unescape(wa) for wa in data["incorrect_answers"]]
     question = ListQuestion(question_text,true_answer,wrong_answers)
     return question
 
