@@ -35,5 +35,5 @@ def message_handler(message):
 # @bot.message_handler(func=lambda message: True )
 # def echo(message):
 #     bot.send_message(message.chat.id, message .text)
-
-bot.infinity_polling()
+def run_bot():
+    bot.infinity_polling()
